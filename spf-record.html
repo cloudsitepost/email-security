@@ -1,0 +1,109 @@
+<!DOCTYPE html">
+<html>
+<head>
+<title>Understanding SPF Record PermError, SoftFail, And Fail Results
+
+
+
+
+
+
+
+
+
+
+
+
+
+</title>
+<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+<style type="text/css" media="all">
+@import "images/style.css";
+</style>
+</head>
+<body>
+<div id="page-container">
+  <div id="top"> 
+    
+  </div>
+  <div id="sidebar-Q2a">
+    <div class="padSding">
+    
+        
+      </ul>
+    </div>
+   
+    
+  </div>
+  <div id="content">
+    <div class="padding">
+      <h2><center>Understanding SPF Record PermError, 
+<br> SoftFail, And Fail Results
+
+
+
+
+
+
+
+
+
+
+
+</center></h2><br>
+      <p>Email authentication helps protect domains from spoofing, phishing, and unauthorized sending. Sender Policy Framework (SPF) lets domain owners identify the mail servers allowed to send email on their behalf. <em>When a receiving server checks a message, it evaluates the domain’s SPF record to see whether the sending server is authorized</em>. The result may be PermError, SoftFail, or Fail, among other outcomes.</p>
+<p>Knowing what these results mean helps you troubleshoot SPF issues and maintain email deliverability. Each reflects a different condition in the authentication process and calls for a specific response.</p>
+<br><h2>What Are SPF Record PermError, SoftFail, and Fail Results?</h2><br>
+<p>Receiving mail servers generate SPF results by checking a sender’s IP address against the sending domain’s published SPF record. The result indicates whether the domain’s SPF policy authorizes that source.</p>
+<ul>
+<li><strong>PermError:</strong> The SPF record has a permanent <strong>configuration or syntax</strong> problem.</li><br>
+<li><strong>SoftFail:</strong> The server is probably unauthorized, but the domain owner has chosen a less strict SPF policy.</li><br>
+<li><strong>Fail:</strong> The server is not authorized under the domain’s SPF policy.</li>
+</ul>
+<p>Understanding these outcomes helps administrators identify SPF issues and choose an appropriate fix.</p>
+<br><br><p><center><img style="displya: block; margin-left: auto;" width="500" height="330" src="spf-record.jpg" alt=spf-record" /></p></center><br>
+<br><h2>Understanding SPF PermError Results</h2><br>
+<h3>What Causes an SPF PermError?</h3>
+<p>An SPF PermError (Permanent Error) means a receiving server can’t properly evaluate a domain’s SPF record because of a configuration problem. Unlike SoftFail or Fail, which report whether the sender is authorized, PermError indicates an issue with the SPF record itself.</p>
+<ul>
+<li><strong>Multiple SPF records:</strong> Publishing more than one SPF record for a domain can make its configuration invalid.</li><br>
+<li><strong>Too many DNS lookups:</strong> SPF permits up to 10 DNS-query-causing terms during evaluation. Exceeding that limit can trigger PermError.</li><br>
+<li><strong>Invalid syntax:</strong><em>Incorrect mechanisms, unsupported modifiers, or formatting errors can prevent evaluation</em>.</li><br>
+<li><strong>DNS configuration problems:</strong> Missing or improperly configured <a href="https://www.cloudflare.com/learning/dns/dns-records/">DNS records</a> can interfere with SPF processing.</li>
+</ul>
+<br><h3>How to Fix SPF PermError</h3>
+<p>Check your domain’s published SPF record for syntax errors and duplicate entries. Confirm that all authorized email services are covered by a single SPF record, then review DNS lookup usage and remove unnecessary mechanisms or nested includes. An SPF checker can help flag configuration <strong>issues and suggest</strong> improvements. Tools such as AutoSPF can also simplify SPF management with SPF flattening, which reduces excessive DNS lookups while preserving authorized sending sources.</p>
+<br><h2>Understanding SPF SoftFail Results</h2><br>
+<h3>What Does SPF SoftFail Mean?</h3>
+<p>An SPF SoftFail means the sending IP address isn’t explicitly authorized by the domain’s SPF record, but the domain’s policy handles unauthorized senders less strictly.</p>
+<p>SoftFail is commonly associated with the ~all mechanism at the end of an SPF record. For example:</p>
+<p>v=spf1 include:_spf.google.com ~all</p>
+<p>Here, <a href="https://en.wikipedia.org/wiki/Google_Workspace">Google Workspace</a> servers are authorized to send email. <em>Other sources receive a SoftFail result unless another matching mechanism authorizes them</em>.</p>
+<br><h3>How to Resolve SPF SoftFail</h3>
+<p>To troubleshoot SoftFail results, first confirm that the sending server is legitimate. If an authorized email service is missing from your SPF record, add the correct SPF mechanism or include statement. Review third-party senders, including marketing platforms, CRM systems, helpdesk applications, and <a href="https://www.activecampaign.com/blog/transactional-email">transactional email</a> providers. Consider changing ~all to -all only after verifying every <strong>legitimate sending source</strong> and confirming that the domain is ready for a stricter policy.</p>
+<br><h2>Understanding SPF Fail Results</h2><br>
+<h3>What Does SPF Fail Mean?</h3>
+<p><em>An SPF Fail means the sending server isn’t authorized by the domain’s SPF record to send email on its behalf.</em> This result commonly occurs when the record ends with the -all mechanism. For example:</p>
+<p>v=spf1 include:_spf.google.com -all</p>
+<p>With this record, only the specified sources are authorized to send. Email from any other sending IP address receives an SPF Fail.</p>
+<br><br><p><center><img style="displya: block; margin-left: auto;" width="500" height="330" src="spf-record-1.jpg" alt=spf-record-1-" /></p></center><br>
+<br><h3>How to Fix SPF Fail</h3>
+<p>If legitimate emails receive SPF Fail results, verify the sending IP against your published SPF record. Add any missing authorized sources, and check whether an email provider has changed its sending infrastructure. If you don’t recognize the sending source, investigate possible <strong>spoofing or unauthorized</strong> email activity instead of automatically allowing it. To resolve an SPF failure, confirm the sending server’s IP address, update the SPF record to include all legitimate sending sources, and investigate any unauthorized email activity. Discover more by <a href="https://www.duocircle.com/content/spf-records/spf-record-example">clicking here</a>.</p>
+<br><h2>Best Practices for Preventing SPF Authentication Errors</h2><br>
+<p>Keep your SPF record accurate with regular monitoring and configuration reviews:</p>
+<ul>
+<li>Publish only one SPF record per domain.</li><br>
+<li>Stay within the 10-DNS-lookup limit.</li><br>
+<li>Include every legitimate <strong>email-sending service</strong>.</li><br>
+<li>Remove unnecessary SPF mechanisms and nested includes.</li><br>
+<li>Review authentication reports for unauthorized sending sources.</li><br>
+<li>Test SPF records with reliable tools to catch errors before they affect email delivery.</li><br>
+<li>Revisit your record when you change email providers or add platforms.</li>
+</ul>
+       
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
