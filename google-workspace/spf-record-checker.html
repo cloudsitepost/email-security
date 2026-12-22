@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+    <title>SPF Record Checker For Microsoft 365 And Google Workspace Domains
+
+
+
+
+
+
+
+
+
+</title>
+<!--
+DREAM PULSE
+https://templatemo.com/tm-536-dream-pulse
+-->
+
+    <link rel="stylesheet" href="css/templatemo-dream-pulse.css" />
+  </head>
+  <body>
+    <main class="container-fluid">
+      <div class="row">        
+          <nav id="tmSidebar" class="tm-bg-black-transparent tm-sidebar">
+            <button class="navbar-toggler" type="button" aria-label="Toggle navigation">
+              <i class="fas fa-bars"></i>
+            </button>
+            <div class="tm-sidebar-sticky">
+              <div class="tm-brand-box">
+                
+                    
+                  </div>
+                </div>
+              </div>
+
+              <ul id="tmMainNav" class="nav flex-column text-uppercase text-right tm-main-nav">
+                
+                
+             
+              <footer class="text-center text-white small">
+               
+              </footer>
+            </div>
+          </nav>
+          
+          <main role="main" class="ml-sm-auto col-12">
+            <div
+              class="parallax-window"
+              data-parallax="scroll"
+              data-image-src="img/dream-pulse-header.jpg">
+              <div class="tm-section-wrap">
+                <section id="intro" class="tm-section">
+                    <div class="tm-bg-white-transparent tm-intro">
+                      <h1><center>SPF Record Checker For Microsoft 365 And                                                                                                                                                                                                                                 
+<br><br>Google Workspace Domains<br><br>
+
+
+
+
+
+
+
+
+
+</center></h1>
+                  <p>Email authentication helps protect business communications, prevent <a href="https://www.scworld.com/brief/massive-domain-spoofing-campaign-uncovered">domain spoofing</a>, and support reliable email delivery. Organizations using Microsoft 365, Google Workspace, or both depend on these services to send customer notifications, invoices, internal updates, and marketing messages. Without a correctly configured Sender Policy Framework (SPF) record, unauthorized servers may try to send <strong>email using the organization&rsquo;s domain</strong>, putting recipients at risk of phishing and impersonation attacks.</p>
+<p><em>An SPF record checker lets domain administrators review their DNS configuration and confirm that authorized sending servers are identified</em>. Because Microsoft 365 and Google Workspace have specific sending requirements, businesses using either platform should check that their SPF records are configured appropriately. A properly configured record helps receiving mail servers verify whether messages come from authorized sources and reduces the likelihood of email authentication failures.</p>
+<br><h2>What Is an SPF Record Checker?</h2><br>
+<p>An SPF record checker examines a domain&rsquo;s published SPF TXT record for configuration issues and authentication risks. It retrieves the record from DNS and checks it against SPF syntax requirements.</p>
+<br><h3>How Does an SPF Record Checker Work?</h3>
+<p>When an administrator enters a domain name, the checker looks up its published SPF record in DNS and evaluates several configuration elements, including:</p>
+<br><br><p><center><img style="displya: block; margin-left: auto;" src="spf-record-checker.jpg" alt=spf-record-checker-" /></p></center><br><br>
+<ul>
+<li><strong>Authorized senders</strong>: Identifies the servers and <strong>services allowed to send email</strong> for the domain.</li><br>
+<li><strong>IP address mechanisms</strong>: Checks that authorized IPv4 and IPv6 addresses are included correctly.</li><br>
+<li><strong>Include statements</strong>: Reviews third-party email services listed in SPF include mechanisms.</li><br>
+<li><strong>DNS lookup&nbsp;</strong><strong>limits</strong>: Checks whether SPF evaluation exceeds the limit of 10 DNS-querying terms.</li><br>
+<li><strong>Authentication policies</strong>: Identifies whether the record ends with a strict or permissive mechanism, such as -all or ~all.</li>
+</ul>
+<p><em>These checks help administrators catch errors before they disrupt legitimate email delivery</em>. Gain access to detailed specifics with a <a href="https://www.duocircle.com/content/spf-record-checker">simple click</a>.</p>
+<br><h2>SPF Record Requirements for Microsoft 365</h2><br>
+<p>Microsoft 365 sends business email through Exchange Online. Organizations must publish an SPF record authorizing Microsoft&rsquo;s email infrastructure to send messages from their domains.</p>
+<br><h3>Configuring the Microsoft 365 SPF Record</h3>
+<p>If a domain sends email only through Microsoft 365, a commonly recommended SPF record is:</p>
+<p>v=spf1 include:spf.protection.outlook.com -all</p>
+<p>It authorizes Microsoft&rsquo;s infrastructure to send on the domain&rsquo;s behalf and uses -all to mark other sources as unauthorized. If the business also sends email through other platforms, such as a marketing automation service, include those services&rsquo; <strong>authorized sending infrastructure</strong> before publishing a strict SPF policy.</p>
+<br><h3>Common Microsoft 365 SPF Problems</h3>
+<p>An SPF record checker can help spot common configuration issues, such as:</p>
+<ul>
+<li>Missing Microsoft 365 mechanisms,&nbsp;</li><br>
+<li>Multiple SPF TXT records for one domain,&nbsp;</li><br>
+<li>Incorrect syntax or unsupported mechanisms,&nbsp;</li><br>
+<li>Exceeding the 10-DNS-lookup limit, and&nbsp;</li><br>
+<li>Unauthorized third-party senders.</li>
+</ul>
+<p>Resolving these issues helps Microsoft 365 users keep email authentication consistent.</p>
+<br><h2>SPF Record Requirements for Google Workspace</h2><br>
+<p>Google Workspace domain owners must authorize their <a href="https://www.mailgenius.com/what-is-email-server/">email servers</a> through SPF. Proper configuration helps receiving servers verify whether messages claiming to come from the domain are legitimate.</p>
+<br><h3>Configuring the Google Workspace SPF Record</h3>
+<p>For domains that send email only through Google Workspace, Google commonly recommends this SPF record:</p>
+<p>v=spf1 include:_spf.google.com ~all</p>
+<p>The include:_spf.google.com mechanism authorizes Google&rsquo;s email-sending infrastructure. The ~all qualifier marks other <strong>sending sources as softfail</strong>. <em>Before changing the policy, organizations should review all sources that send email on their behalf</em>.</p>
+<br><br><p><center><img style="displya: block; margin-left: auto;" src="spf-record-checker-1.jpg" alt=spf-record-checker-1-" /></p></center><br>
+<br><h3>Common Google Workspace SPF Problems</h3>
+<p>Common SPF configuration issues include missing Google Workspace authorization, improperly formatted DNS TXT records, conflicting SPF records, unauthorized external email services, and too many DNS lookups from multiple include statements.</p>
+<p>An SPF checker helps administrators spot these issues and make informed changes to their DNS configuration.</p>
+<br><h2>Why Businesses Should Check SPF Records for Both Platforms</h2><br>
+<p>Organizations may use Microsoft 365 and <a href="https://en.wikipedia.org/wiki/Google_Workspace">Google Workspace</a> at the same time during migrations, departmental transitions, or multi-platform operations.</p>
+<br><h3>Avoid Multiple SPF Records</h3>
+<p>Publish only one SPF record per domain. If both platforms send email, combine their authorization mechanisms in that record&mdash;for example:</p>
+<p>v=spf1 include:spf.protection.outlook.com include:_spf.google.com -all</p>
+<p>Add any <strong>other email-sending services</strong> to the same record when needed.</p>
+<br><h3>Prevent SPF Lookup Limit Errors</h3>
+<p><em>SPF evaluation permits up to 10 DNS-querying terms</em>. Using multiple providers can consume more lookups and may trigger a PermError. An SPF record checker helps administrators spot lookup-limit issues and identify opportunities to optimize their SPF records.</p>
+</ul>                        
+                    </div>              
+                </section>
+            </div>            
+          </div>
+
+         
+  </body>
+</html>
